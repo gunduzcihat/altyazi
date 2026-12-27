@@ -166,7 +166,7 @@ button{cursor:pointer;touch-action:manipulation}
 .tv-hint{margin:0;font-size:16px;line-height:1.5;color:var(--mute)}
 #app[data-role="tv"][data-view="watch"]{padding-top:0}
 #app[data-role="tv"][data-view="watch"] .top,#app[data-role="tv"] .bar,#app[data-role="tv"] .script{display:none}
-#app[data-role="tv"] #watch{--band-h:calc(var(--sub-size)*1.28*2 + 3.4vh);--pic-h:calc(100dvh - var(--band-h) - 3px);width:100%;max-width:none}
+#app[data-role="tv"] #watch{--band-h:calc(var(--sub-size)*1.28*2 + 3.4vh);--pic-h:calc(100dvh - var(--band-h));width:100%;max-width:none}
 #app[data-role="tv"] .stage{display:flex;justify-content:center}
 #app[data-role="tv"] .frame{flex:none;aspect-ratio:auto;height:var(--pic-h);width:calc(var(--pic-h)*16/9);max-width:100%;max-height:none}
 #app[data-role="tv"] .band,#app[data-role="tv"] .band.with-en{height:var(--band-h);min-height:0;overflow:hidden;padding:1vh 5vw;border-bottom:0}
@@ -197,7 +197,7 @@ button{cursor:pointer;touch-action:manipulation}
 #app[data-lay="over"] #watch{position:relative;width:100%;max-width:none}
 #app[data-lay="over"] .stage{display:block}
 #app[data-lay="over"] .frame{aspect-ratio:auto;width:100%;height:100dvh;max-width:none;max-height:none}
-#app[data-lay="over"] .strip{position:absolute;left:0;right:0;bottom:0;z-index:2;opacity:.8;background:none}
+#app[data-lay="over"] .strip,#app[data-role="tv"] .strip{display:none}   /* nothing but the film and its line */
 #app[data-lay="over"] .band,#app[data-lay="over"] .band.with-en{position:absolute;left:0;right:0;bottom:9vh;z-index:2;height:auto;min-height:0;overflow:visible;padding:0 6vw;border:0;background:none;pointer-events:none;transition:bottom .2s}
 #app[data-lay="over"].held .band{bottom:25vh}                      /* paused: stay clear of the player's own controls */
 #app[data-lay="over"] .band > span{pointer-events:auto}
@@ -703,7 +703,7 @@ function normalize(arr, c, clipS){
 }
 
 /* ───────── watch session ───────── */
-const CONC = 2, AHEAD = 300, PAD = 3, SIZE = 60, TAIL = 20, CACHE_V = 5, VERSION = 19;
+const CONC = 2, AHEAD = 300, PAD = 3, SIZE = 60, TAIL = 20, CACHE_V = 5, VERSION = 20;
 /* Film mode: the strongest Flash model, the whole video translated up front. On for these by default, and for any video switched on in settings. */
 const FILM_IDS = ['oD8Jy7LpiaI'];
 const isFilm = (id) => !!id && (store.get('ay:film:' + id, null) ?? FILM_IDS.includes(id));
