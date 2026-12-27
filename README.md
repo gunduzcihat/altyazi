@@ -14,4 +14,4 @@ YouTube videolarını eş zamanlı Türkçe altyazıyla izlemek için tek sayfal
 ## Dosyalar
 - `index.html`: uygulamanın tamamı
 - `manifest.webmanifest`, `icon-*.png`, `apple-touch-icon.png`: ana ekran kısayolu
-- `ahn-*.woff2`: Atkinson Hyperlegible Next (SIL OFL 1.1)
+- `ahn-*.woff2`: Atkinson Hyperlegible Next (SIL OFL 1.1) .
